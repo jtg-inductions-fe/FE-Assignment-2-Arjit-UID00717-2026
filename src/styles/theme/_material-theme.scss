@@ -1,0 +1,53 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+/* Brand Palette */
+$brand-primary: (
+    50: rgba(230, 247, 241, 1),
+    100: rgba(192, 234, 220, 1),
+    200: rgba(151, 220, 197, 1),
+    300: rgba(110, 206, 174, 1),
+    400: rgba(76, 195, 155, 1),
+    500: rgba(14, 159, 110, 1),
+    600: rgba(13, 147, 102, 1),
+    700: rgba(11, 132, 91, 1),
+    800: rgba(9, 118, 81, 1),
+    900: rgba(5, 92, 63, 1),
+    A100: rgba(184, 255, 225, 1),
+    A200: rgba(133, 255, 202, 1),
+    A400: rgba(82, 255, 180, 1),
+    A700: rgba(56, 255, 169, 1),
+    contrast: (
+        50: rgba(0, 0, 0, 0.87),
+        100: rgba(0, 0, 0, 0.87),
+        200: rgba(0, 0, 0, 0.87),
+        300: rgba(255, 255, 255, 1),
+        400: rgba(255, 255, 255, 1),
+        500: rgba(255, 255, 255, 1),
+        600: rgba(255, 255, 255, 1),
+        700: rgba(255, 255, 255, 1),
+        800: rgba(255, 255, 255, 1),
+        900: rgba(255, 255, 255, 1),
+        A100: rgba(0, 0, 0, 0.87),
+        A200: rgba(0, 0, 0, 0.87),
+        A400: rgba(255, 255, 255, 1),
+        A700: rgba(255, 255, 255, 1),
+    ),
+);
+
+$primary: mat.define-palette($brand-primary, 500);
+$accent: mat.define-palette(mat.$teal-palette);
+$warn: mat.define-palette(mat.$red-palette);
+
+$theme: mat.define-light-theme(
+    (
+        color: (
+            primary: $primary,
+            accent: $accent,
+            warn: $warn,
+        ),
+    )
+);
+
+@include mat.all-component-themes($theme);
